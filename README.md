@@ -15,6 +15,7 @@ I use two datasets to make the model more reliable.
 ## Files
 - `phishing.ipynb` - main notebook (all steps)
 - `Phishing_Legitimate_full.csv` - Kaggle dataset (10,000 sites)
+- `kaggle_phishing.csv` - Kaggle clean data (9,581 rows, `id` dropped, duplicates removed)
 - `uci_raw.csv` - UCI raw data (11,055 rows, with duplicates)
 - `uci_phishing.csv` - UCI clean data (5,849 rows, duplicates removed)
 - `README.md` - this file
@@ -29,15 +30,15 @@ Random Forest is the best model on both datasets.
 
 | Model | Kaggle | UCI |
 |-------|--------|-----|
-| Logistic Regression | 95.20% | 91.28% |
-| Decision Tree | 96.40% | 91.71% |
-| Random Forest | 98.55% | 94.19% |
+| Logistic Regression | 95.20% | 91.54% |
+| Decision Tree | 97.03% | 91.11% |
+| Random Forest | 98.80% | 93.93% |
 
 ## Process
 Each dataset follows the same 5 steps:
 
 1. **Explore** - load data, check shape, labels, missing values
-2. **Clean** - remove duplicates, drop useless columns, save clean CSV
+2. **Clean** - drop useless columns (`id`), remove duplicates, save clean CSV
 3. **Bias Analysis** - note time, source, feature, and balance bias
 4. **Feature Selection + Visualization** - top features, heatmap, compare 3 models
 5. **Split + Train** - 80/20 split (stratify), train Random Forest, show accuracy + confusion matrix
@@ -53,7 +54,7 @@ Each dataset follows the same 5 steps:
 ## Key Findings
 
 - Random Forest outperformed Logistic Regression and Decision Tree on both datasets
-- Achieved 98.55% accuracy on Kaggle data and 94.19% on UCI data
+- Achieved 98.80% accuracy on Kaggle data and 93.93% on UCI data
 - The most predictive features are related to suspicious external links
   (PctExtHyperlinks, PctExtNullSelfRedirectHyperlinksRT)
 - Testing on two independent datasets shows the model generalizes well,

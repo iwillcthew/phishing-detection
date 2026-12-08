@@ -6,8 +6,8 @@ import joblib
 st.set_page_config(page_title="Phishing Website Detector", page_icon="🎣")
 st.title("🎣 Phishing Website Detector")
 st.write(
-    "This tool uses a Random Forest model trained on 10,000 websites "
-    "(Kaggle Phishing Dataset) to predict whether a site is phishing or legitimate. "
+    "This tool uses a Random Forest model trained on 9,581 websites "
+    "(Kaggle Phishing Dataset, duplicates removed) to predict whether a site is phishing or legitimate. "
     "Adjust the sliders below based on a website's characteristics."
 )
 
@@ -63,7 +63,7 @@ if st.button("Check Website", type="primary"):
 
 st.divider()
 st.caption(
-    "Model: Random Forest (98.5% accuracy on Kaggle test set). "
+    "Model: Random Forest (98.8% accuracy on Kaggle test set). "
     "Only the top 8 most important features are adjustable here; "
     "the rest are filled in with typical (median) values."
 )
